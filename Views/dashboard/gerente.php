@@ -1,0 +1,1 @@
+<!-- Arquivo base: Views/dashboard/gerente.php -->
