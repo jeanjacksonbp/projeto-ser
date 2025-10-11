@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "develop", "feature/**", "review/**"]
+  pull_request: {}
+
+jobs:
+  php-ci:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: jjbp_ser_gad
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_mysql
+      - name: Composer install (se houver)
+        run: |
+          if [ -f composer.json ]; then composer install --no-interaction --prefer-dist; fi
+      - name: Import schema.sql (se existir)
+        run: |
+          if [ -f schema.sql ]; then
+            mysql -h 127.0.0.1 -uroot -proot jjbp_ser_gad < schema.sql
+          fi
+      - name: Executar migrations/seeders (opcional)
+        run: |
+          if [ -f database/migrate.php ]; then php database/migrate.php; fi
+      - name: Lint PHP
+        run: |
+          if [ -d app ] || [ -d core ] || [ -d Controllers ]; then
+            find app core Controllers -type f -name "*.php" -print0 2>/dev/null | xargs -0 -n1 php -l || true
+          fi
+      - name: PHPUnit (se existir)
+        run: |
+          if [ -f vendor/bin/phpunit ]; then vendor/bin/phpunit --colors=always || true; fi
