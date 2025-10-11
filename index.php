@@ -8,11 +8,25 @@ error_reporting(E_ALL);
 
 $url = $_GET['url'] ?? 'dashboard';
 
-// Se não estiver logado e não for página pública, redireciona para login
+// Rotas públicas
 $publicas = ['login', 'login/entrar', 'login/recuperar'];
+
+// 1. Checagem de login primeiro!
 if (!isset($_SESSION['usuario_id']) && !in_array($url, $publicas)) {
     header('Location: index.php?url=login');
     exit;
+}
+
+// 2. Divisor de dashboard só para usuários logados
+if (isset($_SESSION['usuario_id'])) {
+    if ($url === 'dashboard' && $_SESSION['perfil_id'] != 1) {
+        header('Location: index.php?url=dashboard_empresa');
+        exit;
+    }
+    if ($url === 'dashboard_empresa' && $_SESSION['perfil_id'] == 1) {
+        header('Location: index.php?url=dashboard');
+        exit;
+    }
 }
 
 // Roteamento
@@ -54,6 +68,11 @@ if ($url === 'dashboard') {
 } elseif ($url === 'logout') {
     session_destroy();
     header('Location: index.php?url=login');
+    exit;
+} elseif ($url === 'dashboard_empresa') {
+    require_once __DIR__ . '/Controllers/DashboardEmpresaController.php';
+    $controller = new DashboardEmpresaController();
+    $controller->index();
     exit;
 } else {
     echo "<div class='container mt-4'><h2>Página não encontrada!</h2></div>";
