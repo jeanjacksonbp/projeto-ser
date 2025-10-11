@@ -1,0 +1,13 @@
+# Quick commands (run in your project root)
+
+# 1) Create a new branch
+git checkout -b feature/setup-rbac-ci
+
+# 2) Copy the files from this bundle into your repo root (keep folders)
+#    Then stage, commit, and push:
+git add README.md .env.example .github/workflows/ci.yml database/sql/*.sql PULL_REQUEST_TEMPLATE_README_RBAC.md
+git commit -m "chore: README + SQL RBAC/ABAC + CI workflow"
+git push -u origin feature/setup-rbac-ci
+
+# 3) Open a Pull Request (VS Code or GitHub UI)
+#    Base: main, Compare: feature/setup-rbac-ci

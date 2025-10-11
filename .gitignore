@@ -1,5 +1,6 @@
 # Ignorar pastas e arquivos sensíveis
 .env
+.env.exmple
 config/config.php
 node_modules/
 vendor/
