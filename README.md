@@ -124,5 +124,6 @@ Crie `.github/workflows/ci.yml` para subir MySQL em container, importar `schema.
 - [ ] Auditoria dos eventos críticos.
 - [ ] Exemplos de telas: Ata (leitura da anterior, pauta, decisões), Plano de Ação, Dashboard KPIs.
 
+
 ## 📜 Licença
 A definir.
