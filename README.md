@@ -31,7 +31,7 @@
 
 > Observação: a tabela **`perfis`** (papéis) e **`permissoes`** (perfil↔página) **são mantidas** para navegabilidade/menus. A autorização de **domínio** usa `permissoes_acoes` + **Policies** (RBAC+ABAC).
 
-## 📁 Estrutura de Pastas (atual)
+## 📁 Estrutura de Pastas (alvo)
 ```
 admin/
 config/
@@ -114,16 +114,4 @@ SELECT 5, p.id, 'kpi', 10 FROM perfis p WHERE p.nome='OwnerKPI';
 - Migrations reversíveis; mensagens de erro claras e auditáveis.
 
 ## 🔄 CI (GitHub Actions) — exemplo mínimo
-Crie `.github/workflows/ci.yml` para subir MySQL em container, importar `schema.sql`, rodar lints/testes.
-
-## 🗺️ Roadmap (curto prazo)
-- [ ] Autoload PSR-4 e organização `core/` (Policies/Middlewares/Services/Repositories).
-- [ ] Middlewares: `ScopeMiddleware` preenche `ActorContext` por request.
-- [ ] Policies: Minutes/ActionPlan/KPI/OKR (RBAC+ABAC).
-- [ ] Mapeamento `paginas.chave_perm` para as rotas existentes.
-- [ ] Auditoria dos eventos críticos.
-- [ ] Exemplos de telas: Ata (leitura da anterior, pauta, decisões), Plano de Ação, Dashboard KPIs.
-
-
-## 📜 Licença
-A definir.
+CI sobe MySQL em container, importa `schema.sql`/migrations e roda lints/testes.
