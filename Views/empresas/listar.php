@@ -1,4 +1,15 @@
 <!-- filepath: Views/empresas/listar.php -->
+
+<?php
+/** @var \Core\Auth\Guard $guard */
+$guard = $GLOBALS['guard'] ?? null;
+
+if (!$guard || !$guard->can('minutes.view')) { // troque pela ação adequada
+  http_response_code(403);
+  exit('Acesso negado');
+}
+?>
+
 <?php include __DIR__ . '/../layouts/header.php'; ?>
 
 <div class="container-fluid">
