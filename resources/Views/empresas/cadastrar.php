@@ -1,3 +1,4 @@
+<?php use App\Core\View; ?>
 <?php
 require_once __DIR__ . '/../../config/config.php';
 
@@ -20,12 +21,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<?php include __DIR__ . '/../layouts/header.php'; ?>
+<?php View::layoutInclude('header.php'); ?>
 
 <div class="container-fluid">
     <div class="row">
         <div class="col-lg-2 d-none d-lg-block p-0">
-            <?php include __DIR__ . '/../layouts/sidebar.php'; ?>
+            <?php View::layoutInclude('sidebar.php'); ?>
         </div>
         <div class="col-lg-10">
             <div class="container mt-4">
@@ -54,4 +55,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 </div>
 
-<?php include __DIR__ . '/../layouts/footer.php'; ?>
+<?php View::layoutInclude('footer.php'); ?>
