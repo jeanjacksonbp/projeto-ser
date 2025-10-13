@@ -1,10 +1,10 @@
 # Ignorar pastas e arquivos sensíveis
+/vendor/
+/storage/cache/
+/storage/logs/*.log
 .env
 .env.exmple
 config/config.php
-node_modules/
-vendor/
-*.log
-.idea/
+# SO/editor:
 .DS_Store
 core/bootstrap.php
