@@ -1,10 +1,11 @@
-<?php include __DIR__ . '/../layouts/header.php'; ?>
+<?php use App\Core\View; ?>
+<?php View::layoutInclude('header.php'); ?>
 
 <div class="container-fluid">
     <div class="row">
         <!-- Sidebar lateral só em telas grandes -->
         <div class="col-lg-2 d-none d-lg-block p-0">
-            <?php include __DIR__ . '/../layouts/sidebar.php'; ?>
+            <?php View::layoutInclude('sidebar.php'); ?>
         </div>
         <!-- Conteúdo principal -->
         <div class="col-lg-10">
@@ -53,4 +54,4 @@
     </div>
 </div>
 
-<?php include __DIR__ . '/../layouts/footer.php'; ?>
+<?php View::layoutInclude('footer.php'); ?>
