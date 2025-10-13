@@ -1,11 +1,10 @@
-<?php use App\Core\View; ?>
-<?php View::layoutInclude('header.php'); ?>
+<?php include __DIR__ . '/../layouts/header.php'; ?>
 
 <div class="container-fluid">
     <div class="row">
         <!-- Sidebar lateral só em telas grandes -->
         <div class="col-lg-2 d-none d-lg-block p-0">
-            <?php View::layoutInclude('sidebar.php'); ?>
+            <?php include __DIR__ . '/../layouts/sidebar.php'; ?>
         </div>
         <!-- Conteúdo principal -->
         <div class="col-lg-10">
@@ -94,4 +93,4 @@ function toggleSenha(id, btn) {
 }
 </script>
 
-<?php View::layoutInclude('footer.php'); ?>
+<?php include __DIR__ . '/../layouts/footer.php'; ?>

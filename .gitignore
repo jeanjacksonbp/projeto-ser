@@ -3,9 +3,8 @@
 /storage/cache/
 /storage/logs/*.log
 .env
-# seguranca:
+.env.exmple
 config/config.php
 # SO/editor:
 .DS_Store
-Thumbs.db
-*.log
+core/bootstrap.php
