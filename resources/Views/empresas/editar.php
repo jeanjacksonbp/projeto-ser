@@ -1,3 +1,4 @@
+<?php use App\Core\View; ?>
 <?php
 require_once __DIR__ . '/../../config/config.php';
 
