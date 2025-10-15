@@ -1,5 +1,8 @@
-<?php use App\Core\View; ?>
-<?php View::layoutInclude('header.php'); ?>
+<?php
+use App\Core\View;
+
+View::layoutInclude('header.php');
+?>
 
 <div class="container-fluid">
     <div class="row">

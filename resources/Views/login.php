@@ -1,4 +1,6 @@
-<?php use App\Core\View; ?>
+<?php
+use App\Core\View;
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>

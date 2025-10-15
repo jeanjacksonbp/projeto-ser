@@ -10,7 +10,11 @@ if (!$guard || !$guard->can('minutes.view')) { // troque pela ação adequada
 }
 ?>
 
-<?php include __DIR__ . '/../layouts/header.php'; ?>
+<?php
+use App\Core\View;
+
+View::layoutInclude('header.php');
+?>
 
 <div class="container-fluid">
     <div class="row">
@@ -63,4 +67,4 @@ if (!$guard || !$guard->can('minutes.view')) { // troque pela ação adequada
     </div>
 </div>
 
-<?php include __DIR__ . '/../layouts/footer.php'; ?>
+<?php View::layoutInclude('footer.php'); ?>

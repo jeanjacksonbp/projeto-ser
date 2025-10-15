@@ -1,0 +1,11 @@
+# Arquivo: C:/xampp/htdocs/ser/.htaccess
+
+RewriteEngine On
+RewriteBase /ser/
+
+# Redireciona acessos a /public/ para a raiz
+RewriteRule ^public/(.*)$ $1 [R=301,L]
+
+# Se não for um arquivo físico, envia tudo ao index.php do public
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ public/index.php [QSA,L]

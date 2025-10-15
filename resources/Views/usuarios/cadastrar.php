@@ -1,4 +1,8 @@
-<?php include __DIR__ . '/../layouts/header.php'; ?>
+<?php
+use App\Core\View;
+
+View::layoutInclude('header.php');
+?>
 
 <div class="container-fluid">
     <div class="row">
@@ -93,4 +97,4 @@ function toggleSenha(id, btn) {
 }
 </script>
 
-<?php include __DIR__ . '/../layouts/footer.php'; ?>
+<?php View::layoutInclude('footer.php'); ?>

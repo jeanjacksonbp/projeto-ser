@@ -8,3 +8,4 @@ config/config.php
 # SO/editor:
 .DS_Store
 core/bootstrap.php
+bootstrap/app.php
